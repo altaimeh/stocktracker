@@ -1,0 +1,101 @@
+services:
+  postgres:
+    image: postgres:15
+    platform: linux/amd64
+    container_name: stocktracker_postgres
+    environment:
+      POSTGRES_DB: stocktracker
+      POSTGRES_USER: stockuser
+      POSTGRES_PASSWORD: stockpass123
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stockuser -d stocktracker"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7
+    platform: linux/amd64
+    container_name: stocktracker_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend-python:
+    build:
+      context: ./backend-python
+      dockerfile: Dockerfile
+    container_name: stocktracker_python
+    environment:
+      DATABASE_URL: postgresql://stockuser:stockpass123@postgres:5432/stocktracker
+      REDIS_URL: redis://redis:6379
+      SECRET_KEY: super-secret-python-key-change-in-production
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./backend-python:/app
+    restart: unless-stopped
+
+  backend-java:
+    build:
+      context: ./backend-java
+      dockerfile: Dockerfile
+    container_name: stocktracker_java
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/stocktracker
+      SPRING_DATASOURCE_USERNAME: stockuser
+      SPRING_DATASOURCE_PASSWORD: stockpass123
+      SPRING_REDIS_HOST: redis
+      SPRING_REDIS_PORT: 6379
+      PYTHON_SERVICE_URL: http://backend-python:8000
+      JWT_SECRET: super-secret-jwt-key-change-in-production-min-256-bits
+      MAIL_HOST: smtp.gmail.com
+      MAIL_PORT: 587
+      MAIL_USERNAME: ${MAIL_USERNAME:-noreply@stocktracker.com}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-changeme}
+      FRONTEND_URL: http://localhost:3000
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      backend-python:
+        condition: service_started
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: stocktracker_frontend
+    environment:
+      VITE_JAVA_API_URL: http://localhost:8080
+      VITE_PYTHON_API_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend-java
+      - backend-python
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_data:

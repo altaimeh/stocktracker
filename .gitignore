@@ -1,0 +1,62 @@
+# ───── Secrets ─────────────────────────────────────────────
+# Never commit real environment files. .env.example is the template.
+.env
+.env.local
+.env.*.local
+backend-python/.env
+frontend/.env.local
+
+# ───── OS / editor noise ───────────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+*.iml
+.project
+.classpath
+.settings/
+
+# ───── Java / Maven ────────────────────────────────────────
+backend-java/target/
+backend-java/.mvn/wrapper/maven-wrapper.jar
+*.class
+*.jar
+!backend-java/.mvn/wrapper/maven-wrapper.jar
+hs_err_pid*
+.gradle/
+build/
+
+# ───── Python ──────────────────────────────────────────────
+backend-python/__pycache__/
+backend-python/**/__pycache__/
+backend-python/**/*.pyc
+backend-python/.pytest_cache/
+backend-python/.mypy_cache/
+backend-python/venv/
+backend-python/env/
+backend-python/.venv/
+*.egg-info/
+*.egg
+.pytest_cache/
+
+# ───── Node / Vite ─────────────────────────────────────────
+frontend/node_modules/
+frontend/build/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ───── Docker ──────────────────────────────────────────────
+# Volume data, if anyone runs without docker volumes
+postgres_data/
+redis_data/
+
+# ───── Generated / scratch ─────────────────────────────────
+preview.html
+*.log
+logs/
+tmp/
