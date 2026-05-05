@@ -97,8 +97,12 @@ export default function RegisterPage() {
     <div className="auth-page">
       <div className="auth-card animate-in">
         <div className="auth-logo">
-          <div className="auth-logo-mark">📈</div>
-          <div className="auth-logo-text">Stock<span>Tracker</span></div>
+          <div className="auth-logo-mark">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#001d0d" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/>
+            </svg>
+          </div>
+          <div className="auth-logo-text">Stonks</div>
         </div>
         <h1 className="auth-title">Create account</h1>
         <p className="auth-subtitle">Join to track 50 top stocks with professional tools.</p>

@@ -62,7 +62,7 @@ public class EmailService {
             var helper = new MimeMessageHelper(message, true, "UTF-8");
             helper.setFrom(fromEmail);
             helper.setTo(toEmail);
-            helper.setSubject("Activate Your StockTracker Account");
+            helper.setSubject("Activate Your Stonks Account");
             helper.setText(buildActivationHtml(firstName, activationUrl), true);
             mailSender.send(message);
             log.info("Activation email sent to: {}", toEmail);
@@ -80,11 +80,11 @@ public class EmailService {
             var helper = new MimeMessageHelper(message, true, "UTF-8");
             helper.setFrom(fromEmail);
             helper.setTo(toEmail);
-            helper.setSubject("Welcome to StockTracker Pro!");
+            helper.setSubject("Welcome to Stonks!");
             helper.setText("""
-                <html><body style="background:#0a0a0a;font-family:Arial,sans-serif;color:#f0fdf4;padding:40px;">
+                <html><body style="background:#000000;font-family:Arial,sans-serif;color:#f0fdf4;padding:40px;">
                 <h2 style="color:#22c55e;">Account Activated, %s!</h2>
-                <p>Your StockTracker Pro account is now active.</p>
+                <p>Your Stonks account is now active.</p>
                 <a href="%s" style="color:#4ade80;">Go to Dashboard →</a>
                 </body></html>
                 """.formatted(firstName, frontendUrl), true);
@@ -104,14 +104,14 @@ public class EmailService {
                   <table width="580" cellpadding="0" cellspacing="0" style="background:#111;border:1px solid #1e3a2f;border-radius:12px;overflow:hidden;">
                     <tr>
                       <td style="background:linear-gradient(135deg,#0d2818,#0a3d20);padding:36px;text-align:center;border-bottom:1px solid #1e3a2f;">
-                        <div style="font-size:26px;font-weight:700;color:#22c55e;letter-spacing:2px;">📈 STOCKTRACKER PRO</div>
+                        <div style="font-size:26px;font-weight:700;color:#22c55e;letter-spacing:2px;">📈 STONKS</div>
                       </td>
                     </tr>
                     <tr>
                       <td style="padding:40px 36px;">
                         <h2 style="color:#f0fdf4;margin:0 0 14px;font-size:22px;">Welcome, %s! 👋</h2>
                         <p style="color:#86efac;margin:0 0 24px;font-size:15px;line-height:1.6;">
-                          Click below to activate your StockTracker Pro account and start tracking markets.
+                          Click below to activate your Stonks account and start tracking markets.
                         </p>
                         <div style="text-align:center;margin:28px 0;">
                           <a href="%s" style="display:inline-block;background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;text-decoration:none;padding:15px 44px;border-radius:8px;font-size:15px;font-weight:600;">

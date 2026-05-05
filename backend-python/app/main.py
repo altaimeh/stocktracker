@@ -21,7 +21,7 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 app = FastAPI(
-    title="StockTracker Python API",
+    title="Stonks Market Data API",
     description="Market data service — yfinance powered",
     version="1.0.0"
 )
